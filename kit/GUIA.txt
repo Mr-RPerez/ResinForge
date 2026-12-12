@@ -1,0 +1,14 @@
+3D Collectors Team | Resin Forge • Prueba de ajuste para resina
+Importa los 4 STL en CHITUBOX en milímetros y sepáralos sobre la plataforma.
+Cada base mide 14 × 14 × 7 mm. El pin mide 5 mm de diámetro y 5 de largo.
+Mantén identificadas las piezas por posición. Los números indican holgura radial:
+socket_15 = 0,15 mm por lado / diámetro 5,30 mm / profundidad 5,15 mm
+socket_20 = 0,20 mm por lado / diámetro 5,40 mm / profundidad 5,20 mm
+socket_25 = 0,25 mm por lado / diámetro 5,50 mm / profundidad 5,25 mm
+Las muestras son macizas. No las ahueques ni cambies la escala. Evita soportes
+en la zona de contacto. Revisa orientación, soportes e islas antes de imprimir.
+Después del lavado y curado según el fabricante, prueba de mayor a menor holgura
+sin forzar. Si ninguna funciona, ajusta las medidas. No extrapoles el resultado
+a otra combinación de resina, orientación, exposición y poscurado sin probar.
+Registra resina ______ capa ____ exposición ____ poscurado ____ ajuste elegido ____
+Verificación digital solamente. Sin soportes. No enviar directamente a la impresora.

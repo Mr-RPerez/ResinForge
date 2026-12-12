@@ -1,0 +1,44 @@
+3D COLLECTORS TEAM  /  RESIN FORGE 0.1.1  /  BETA
+Código GPL-3.0-or-later  •  https://www.gnu.org/licenses/gpl-3.0.html
+
+Extrae el ZIP. En Blender 4.3.2 abre Editar > Preferencias > Complementos.
+En el menú superior derecho elige Instalar desde disco y selecciona
+resin_forge.py. Activa Resin Forge. En la vista 3D, modo Objeto, pulsa N.
+La pestaña Resin Forge contiene los controles. Guarda tu escena antes de probar.
+
+PRIMERA PRUEBA
+En una escena vacía, pulsa Crear muestra y después Separar en dos piezas.
+El cubo de 30 mm queda dividido en A y B. El original se oculta solo en la vista.
+Las mitades aparecen juntas. Deselecciona todo y selecciona B en el listado
+de objetos. Pulsa G, Z, 25, Enter para elevarla con la escala predeterminada.
+Ctrl Z deshace la última acción. Alt H revela también el original.
+
+TU FIGURA
+Trabaja con una malla sólida cerrada antes de vaciar. Comprueba las dimensiones
+XYZ. Si una figura de 150 mm mide 0,15 unidades, usa 1000 mm por unidad.
+El ajuste convierte dimensiones para el encaje, sin reescalar la geometría.
+Por defecto se corta por el centro de los límites, perpendicular a Z global.
+Para elegir la unión, coloca el cursor 3D DENTRO del sólido, por ejemplo
+seleccionando un anillo de vértices en edición y Shift S > Cursor a selección.
+Vuelve a modo Objeto y activa Centro en cursor 3D. Para inclinar, ajusta
+la rotación del cursor en N > Vista > Cursor 3D y activa la opción de giro.
+La espiga apunta hacia el eje Z del cursor si se activa el giro.
+El plano atraviesa toda la figura, incluso otras partes a la misma altura.
+Se aplican los modificadores en las copias. No se conserva el rig en las piezas.
+
+CHITUBOX
+A.stl y B.stl ya están en mm. Importa por separado y distribuye sin solapar.
+A mide 30 × 30 × 20 mm y B mide 30 × 30 × 15 mm. Espiga de 5 mm de diámetro
+y 5 mm de largo. Hueco de 5,4 mm de diámetro y 5,2 mm de fondo. La holgura
+de 0,2 mm por lado es experimental. Comprueba el ajuste tras imprimir y curar.
+Para otros modelos exporta cada mitad por separado con Solo selección y escala
+adecuada para mm. Verifica dimensiones, orientación, soportes e islas al laminar.
+Los STL se entregan sin soportes. No son archivos de máquina.
+
+LÍMITES
+El control de volumen y aristas no garantiza que todas las uniones sean válidas.
+Revisa paredes, detalles y componentes sueltos. Las mallas densas pueden tardar.
+No incluye segmentación automática, vaciado ni detección de islas.
+test.py es una prueba de desarrollo, no se instala. Para repetirla en una copia
+de esta carpeta ejecuta blender -b --factory-startup --python-exit-code 1 -P test.py
+Regenera A.stl y B.stl.
