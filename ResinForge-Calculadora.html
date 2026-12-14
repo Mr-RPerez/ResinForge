@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Costos de impresión en resina · Resin Forge</title>
+<style>
+*{box-sizing:border-box}body{background:#100f20;color:#f8f6ff;font:16px/1.45 system-ui;margin:auto;max-width:1000px;padding:4vw}header{letter-spacing:2px;color:#ffa8db;font-size:12px;font-weight:800}h1{font-size:clamp(27px,4vw,46px);line-height:1.1;margin:20px 0}p,small,label{color:#cdc8e1}main{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}form,aside{background:#201d35;border:1px solid #423b5b;border-radius:20px;padding:24px}form{display:grid;grid-template-columns:1fr 1fr;gap:15px}input,button,a{font:inherit;border-radius:10px;padding:11px;color:white}input{width:100%;border:1px solid #60567b;background:#141127;margin-top:5px}label{font-size:14px}input:invalid{border-color:#ff758e}button{border:1px solid #776399;background:transparent;grid-column:1/-1;cursor:pointer}aside{background:linear-gradient(145deg,#38255e,#241c36)}strong{font-size:38px;display:block;overflow-wrap:anywhere}a{display:block;background:#ffa8db;text-align:center;color:#271236;text-decoration:none;font-weight:bold}div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff26}b{overflow-wrap:anywhere}h2{font-size:19px;margin:24px 0 6px}@media(max-width:710px){main{display:block}aside{margin-top:14px}form,aside{padding:15px}label{display:flex;flex-direction:column;justify-content:space-between}input{font-size:16px}}
+</style>
+<header>3D COLLECTORS TEAM &nbsp; / &nbsp; RESIN FORGE</header>
+<h1>¿Cuánto cobrar por tu impresión?</h1><p>Usa el consumo total del laminador con soportes. Los datos de ejemplo son editables y los cálculos se hacen en tu dispositivo.</p>
+<main><form id="calc" onsubmit="return false"></form><aside><small>Precio sugerido por pieza · USD</small><section aria-live="polite" id="result"></section>
+<h2>¿Preparas pedidos en Blender?</h2><p>Con Studio puedes guardar la cotización en PDF, registrar pedidos y descontar la resina del inventario.</p>
+<a href="https://3dcollectors.gumroad.com/l/ztvxeg?utm_source=calculadora&utm_medium=html&utm_campaign=primeras10">Ver Studio beta · USD 19</a></aside></main>
+<p><small>El margen se calcula sobre el precio de venta. Se redondea hacia arriba al centavo por pieza. Incluye en otros costos el desgaste, los consumibles y la electricidad. Estimación sin impuestos ni comisiones.</small></p>
+<script>
+const form=document.getElementById('calc'),out=document.getElementById('result')
+const fields=['Consumo del lote (ml)','Extra por pérdidas (%)','Precio del envase ($)','Envase (ml)','Trabajo (min)','Tarifa por hora ($)','Otros costos ($)','Piezas iguales','Margen deseado (%)']
+fields.forEach((name,i)=>{form.insertAdjacentHTML('beforeend','<label>'+name+'<input required type="number" min="'+([3,7].includes(i)?1:0)+'" max="'+(i===8?99:i===1?100:1000000)+'" step="'+(i===7?1:0.01)+'" value="'+[120,0,30,1000,30,6,1,2,20][i]+'"></label>')})
+form.insertAdjacentHTML('beforeend','<button type="reset">Restaurar ejemplo</button>')
+function show(){
+if(!form.checkValidity()){out.textContent='Revisa los campos marcados. Usa un margen de 0 a 99 % y al menos una pieza.';return}
+const [ml,loss,price,bottle,minutes,rate,extras,qty,margin]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
+const cents=x=>Math.round(x*100+1e-8),material=cents(ml*(1+loss/100)*price/bottle),labor=cents(minutes*rate/60),cost=material+labor+cents(extras),unit=Math.ceil(cost*10000/((10000-cents(margin))*qty)),sale=unit*qty
+if(!Number.isSafeInteger(cost*10000)){out.textContent='Reduce los valores del lote.';return}
+const usd=x=>'$'+(x/100).toFixed(2)
+out.innerHTML='<strong>'+usd(unit)+'</strong>'+[['Resina',material],['Mano de obra',labor],['Otros',cents(extras)],['Costo del lote',cost],['Precio del lote',sale],['Ganancia estimada',sale-cost]].map(([n,v])=>'<div>'+n+'<b>'+usd(v)+'</b></div>').join('')
+}
+form.oninput=show;form.onreset=()=>setTimeout(show,0);show()
+</script></html>
