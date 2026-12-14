@@ -13,8 +13,8 @@ Plane cuts and cylindrical joints in Blender 4.3.2. Spanish UI. Extract the arch
 
 ## Recursos de 3D Collectors Team
 
-- [Kit gratuito de 6 STL para resina](https://perezian163.gumroad.com/l/tuhoe?utm_source=github&utm_medium=readme&utm_campaign=primeras10) · Compara cinco holguras de 0,10 a 0,30 mm por lado. Puedes descargarlo por USD 0. No necesitas Blender.
-- [Resin Forge Studio para Blender · USD 19](https://perezian163.gumroad.com/l/ztvxeg?utm_source=github&utm_medium=readme&utm_campaign=primeras10) · Si trabajas por encargo, usa el consumo de tu laminador para cotizar en PDF, registrar pedidos y descontar resina. Incluye Studio 0.9.1 beta y la versión experimental 0.10.0 con distribución en bandeja.
+- [Kit gratuito de 6 STL para resina](https://3dcollectors.gumroad.com/l/tuhoe?utm_source=github&utm_medium=readme&utm_campaign=primeras10) · Compara cinco holguras de 0,10 a 0,30 mm por lado. Puedes descargarlo por USD 0. No necesitas Blender.
+- [Resin Forge Studio para Blender · USD 19](https://3dcollectors.gumroad.com/l/ztvxeg?utm_source=github&utm_medium=readme&utm_campaign=primeras10) · Si trabajas por encargo, usa el consumo de tu laminador para cotizar en PDF, registrar pedidos y descontar resina. Incluye Studio 0.9.1 beta y la versión experimental 0.10.0 con distribución en bandeja.
 
 La descarga gratuita de este repositorio sigue disponible arriba. Studio se instala por separado. Las pruebas físicas siguen pendientes.
 
